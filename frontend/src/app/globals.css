@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+:root {
+  /* =========================================================================
+     MessIQ Design System — Solid Surface Design Tokens (Zero Glassmorphism)
+     ========================================================================= */
+
+  /* Palette A: Admin Panel & Student Portal (Midnight Blue + Electric Cobalt) */
+  --admin-navy: #17243A;
+  --admin-navy-dark: #0F172A;
+  --admin-navy-light: #243656;
+  --admin-blue: #356AE6;
+  --admin-blue-hover: #2655BF;
+  --admin-blue-subtle: #EEF4FF;
+  --admin-soft-blue: #8DB7FF;
+  --admin-bg: #F3F6FB;
+  --admin-surface: #FFFFFF;
+  --admin-amber: #F0A44B;
+  --admin-slate: #64748B;
+  --admin-text: #17243A;
+  --admin-border: #E2E8F0;
+
+  /* Palette B: Mess Staff Portal (Toast Restaurant Operations) */
+  --mess-bg: #F5F5F4;
+  --mess-surface: #FFFFFF;
+  --mess-surface-subtle: #F0EFED;
+  --mess-text: #242424;
+  --mess-text-secondary: #666666;
+  --mess-accent: #F45B2A;
+  --mess-accent-hover: #E04B1C;
+  --mess-accent-subtle: #FFF7ED;
+  --mess-slate: #64748B;
+  --mess-border: #E5E5E5;
+  --mess-success: #15803D;
+  --mess-warning: #D97706;
+  --mess-error: #DC2626;
+
+  /* Palette C: Student Portal (Deep Indigo + Violet + Lavender) */
+  --student-indigo: #252B55;
+  --student-violet: #6658D3;
+  --student-violet-hover: #5546C7;
+  --student-lavender: #A99BF5;
+  --student-bg: #F3F1FC;
+  --student-surface: #FFFFFF;
+  --student-border: #E4E1F2;
+  --student-text: #252B55;
+
+  /* Shared Semantic Tokens */
+  --color-success: #16A34A;
+  --color-success-subtle: #F0FDF4;
+  --color-warning: #F59E0B;
+  --color-warning-subtle: #FFFBEB;
+  --color-danger: #EF4444;
+  --color-danger-subtle: #FEF2F2;
+}
+
+@theme inline {
+  --color-background: var(--admin-bg);
+  --color-foreground: var(--admin-text);
+  --font-sans: var(--font-plex-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-plex-serif), Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+body {
+  background-color: #F1F5F9;
+  color: #17243A;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #356AE6;
+  color: #FFFFFF;
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #356AE6;
+  outline-offset: 2px;
+}
+
+/* =========================================================================
+   SOLID SaaS Cards & Stage Primitives (100% Solid Surfaces)
+   ========================================================================= */
+
+/* Admin Solid Canvas */
+.mq-admin-bg {
+  background-color: #F3F6FB;
+  min-height: 100vh;
+}
+
+/* Mess Staff Solid Canvas — Toast Restaurant Operations */
+.mq-mess-bg {
+  background-color: #F5F5F4;
+  color: #242424;
+  min-height: 100vh;
+}
+
+/* Student Solid Canvas */
+.mq-student-bg {
+  background-color: #F3F1FC;
+  color: #252B55;
+  min-height: 100vh;
+}
+
+/* Solid White Primary Cards */
+.mq-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px 0 rgb(15 23 42 / 0.05), 0 1px 2px -1px rgb(15 23 42 / 0.05);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mq-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+}
+
+/* Admin Hero Metric Card — Deep Navy with Electric Blue Accent */
+.mq-admin-hero {
+  background: linear-gradient(135deg, #17243A 0%, #1A2B47 100%);
+  border: 1px solid #243656;
+  border-radius: 14px;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px 0 rgb(23 36 58 / 0.18);
+}
+
+/* Mess Staff Hero Metric Card — Toast Restaurant Operations Solid Charcoal */
+.mq-mess-hero {
+  background-color: #242424;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  color: #FFFFFF;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+}
+
+/* Solid Dialog / Modal (Replaces all frosted-glass modals) */
+.mq-modal {
+  border: 1px solid #CBD5E1;
+  border-radius: 16px;
+  background-color: #FFFFFF;
+  color: #17243A;
+  box-shadow: 0 20px 25px -5px rgb(15 23 42 / 0.15), 0 8px 10px -6px rgb(15 23 42 / 0.1);
+}
+
+.mq-modal::backdrop {
+  background-color: rgb(15 23 42 / 0.45);
+}
+
+/* Recessed Well / Inset Block */
+.mq-well {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+}
+
+/* Legacy Class Aliases mapped to Solid Surfaces for Backward Compatibility */
+.mq-glass-panel {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 3px 0 rgb(15 23 42 / 0.05), 0 1px 2px -1px rgb(15 23 42 / 0.05) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.mq-glass-stage {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 3px 0 rgb(15 23 42 / 0.05) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.mq-glass-rail {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 3px 0 rgb(15 23 42 / 0.05) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.mq-glass-hero {
+  background: #17243A !important;
+  border: 1px solid #243656 !important;
+  border-radius: 14px !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px 0 rgb(23 36 58 / 0.18) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.mq-glass-dialog {
+  background-color: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 25px -5px rgb(15 23 42 / 0.15) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.mq-ambient-bg {
+  background-color: #F3F6FB !important;
+  background-image: none !important;
+}
+
+.mq-glass-well {
+  background-color: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+.mq-pill-btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.mq-pill-btn:active {
+  transform: scale(0.98);
+}
+
+/* Subtle CSS Animations for Charts & Entrances */
+@keyframes mq-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mq-bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.mq-enter {
+  animation: mq-fade-up 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mq-bar-anim {
+  transform-origin: center bottom;
+  animation: mq-bar-grow 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Custom crisp scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* =========================================================================
+   Scoped Dark Charcoal + Warm Amber Theme — Mess Staff Portal
+   (Strictly isolated to .mq-mess-theme; Admin Portal remains untouched)
+   ========================================================================= */
+.mq-mess-theme {
+  --mess-bg: #17191A;
+  --mess-surface: #242729;
+  --mess-surface-subtle: #1D2022;
+  --mess-text: #F2EEE7;
+  --mess-text-secondary: #A5ADB5;
+  --mess-accent: #D8873E;
+  --mess-accent-hover: #C27430;
+  --mess-border: #373B3D;
+  background-color: #17191A;
+  color: #F2EEE7;
+  color-scheme: dark;
+}
+
+.mq-mess-theme ::selection {
+  background-color: #D8873E;
+  color: #17191A;
+}
+
+.mq-mess-theme :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #D8873E;
+  outline-offset: 2px;
+}
+
+.mq-mess-theme ::-webkit-scrollbar-thumb {
+  background: #373B3D;
+}
+
+.mq-mess-theme ::-webkit-scrollbar-thumb:hover {
+  background: #4E5457;
+}
+
+/* =========================================================================
+   Scoped Sunset Ember Light Theme — Mess Staff & Student Feedback Portals
+   (Strictly isolated to .mq-sunset-theme; Admin Portal remains untouched)
+   ========================================================================= */
+.mq-sunset-theme {
+  --sunset-bg: #FFF8F2;
+  --sunset-surface: #FFFFFF;
+  --sunset-cream: #FFE2C2;
+  --sunset-peach: #FFB36B;
+  --sunset-text: #2A0E00;
+  --sunset-text-secondary: #735C4E;
+  --sunset-accent: #FF6A00;
+  --sunset-accent-burnt: #A63A00;
+  --sunset-accent-rust: #5A1F00;
+  --sunset-border: #F1D8C2;
+  background-color: #FFF8F2;
+  color: #2A0E00;
+  color-scheme: light;
+}
+
+.mq-sunset-theme ::selection {
+  background-color: #FF6A00;
+  color: #2A0E00;
+}
+
+.mq-sunset-theme :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #A63A00;
+  outline-offset: 2px;
+}
+
+.mq-sunset-theme ::-webkit-scrollbar-thumb {
+  background: #E2C2A6;
+}
+
+.mq-sunset-theme ::-webkit-scrollbar-thumb:hover {
+  background: #C9A07D;
+}
