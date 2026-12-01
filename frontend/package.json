@@ -1,0 +1,33 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:admin": "node scripts/run-dev-portal.mjs 3000 .next-admin",
+    "dev:mess": "node scripts/run-dev-portal.mjs 3001 .next-mess",
+    "dev:student": "node scripts/run-dev-portal.mjs 3002 .next-student",
+    "build": "next build",
+    "start": "next start",
+    "start:admin": "next start -p 3000",
+    "start:mess": "next start -p 3001",
+    "start:student": "next start -p 3002",
+    "lint": "eslint",
+    "test": "node --test src/lib/security.test.ts src/lib/students.test.ts src/lib/staff.test.ts src/lib/menu-meals.test.ts src/lib/dashboard.test.ts src/lib/mess-ops.test.ts src/lib/student-feedback.test.ts src/lib/analytics.test.ts src/lib/portal-routing.test.ts"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
